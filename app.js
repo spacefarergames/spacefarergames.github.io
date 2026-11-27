@@ -8,6 +8,7 @@ const catalogStatus = document.querySelector('#catalog-status');
 const activityStatus = document.querySelector('#activity-status');
 const home = owner + '.github.io';
 let repos = [];
+let media = {};
 
 function node(tag, value, parent) {
   const el = document.createElement(tag);
@@ -61,9 +62,8 @@ function renderCatalog() {
     const art = node('img', '', card);
     art.alt = '';
     art.loading = 'lazy';
-    art.src = repo.name === 'RedTunic'
-      ? 'https://spacefarergames.github.io/RedTunic/assets/hyrule-card.svg'
-      : 'https://opengraph.githubassets.com/1/' + owner + '/' + encodeURIComponent(repo.name);
+    const pictures = media[repo.name] || [];
+    art.src = pictures[0] || 'https://opengraph.githubassets.com/1/' + owner + '/' + encodeURIComponent(repo.name);
     art.addEventListener('error', () => art.remove(), { once: true });
     const body = node('div', '', card);
     body.className = 'card-body';
@@ -76,6 +76,21 @@ function renderCatalog() {
     link('Project & setup', repo.html_url, actions);
     link('Releases & downloads', repo.html_url + '/releases', actions);
     if (repo.name === 'RedTunic') link('Project website', 'https://spacefarergames.github.io/RedTunic/', actions);
+    if (pictures.length > 1) {
+      const gallery = node('details', '', body);
+      node('summary', 'Project gallery', gallery);
+      gallery.addEventListener('toggle', () => {
+        if (!gallery.open || gallery.dataset.loaded) return;
+        gallery.dataset.loaded = 'true';
+        for (const url of pictures) {
+          const anchor = link('', url, gallery);
+          const image = node('img', '', anchor);
+          image.alt = repo.name + ' project artwork or screenshot';
+          image.loading = 'lazy';
+          image.src = url;
+        }
+      });
+    }
     commitList(repo, node('details', '', body));
   }
   catalogStatus.textContent = visible.length ? visible.length + ' projects shown' : 'No matching projects.';
@@ -100,6 +115,7 @@ function renderEvents(events, snapshot) {
 }
 search.addEventListener('input', renderCatalog);
 async function start() {
+  try { media = await read('project-media.json'); } catch { /* GitHub previews still work. */ }
   try {
     const snapshot = await read('snapshot.json');
     repos = snapshot.repos;
