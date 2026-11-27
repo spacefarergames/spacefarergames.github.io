@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <meta name="theme-color" content="#101818">
+ <meta name="description" content="Browse Spacefarer Retro Remasters projects, public development activity, and downloads.">
+ <title>Spacefarer Retro Remasters</title>
+ <link rel="stylesheet" href="style.css">
+ <script defer src="app.js"></script>
+</head>
+<body>
+<header class="wrap mast"><a href="#top" class="brand">✦ Spacefarer <span>Retro Remasters</span></a><nav><a href="#projects">Projects</a><a href="#activity">Activity</a><a href="https://spacefarergames.com/bakery/">The Bakery ↗</a></nav></header>
+<main id="top">
+ <section class="wrap hero">
+  <div><p class="label">Spacefarer Games · Preservation</p><h1>Classic games.<br><em>New ways to play.</em></h1><p>Explore preservation projects, enhanced ports, and recompilations from Spacefarer Retro Remasters. Find source, setup instructions, and downloads straight from each project.</p><a class="button" href="#projects">Browse projects ↓</a></div>
+  <a class="feature" href="https://spacefarergames.github.io/RedTunic/">
+   <img src="https://spacefarergames.github.io/RedTunic/assets/hyrule-card.svg" width="1200" height="800" alt="Red Tunic project illustration">
+   <span><small>Featured project</small><strong>Red Tunic ↗</strong></span>
+  </a>
+ </section>
+ <section id="projects" class="wrap section"><div class="section-heading"><div><p class="label">The catalog</p><h2>Projects</h2></div><label>Find a project <input id="search" type="search" placeholder="Search titles and descriptions"></label></div><p id="catalog-status" role="status">Loading the public catalog…</p><div id="catalog" class="grid"></div></section>
+ <section id="activity" class="wrap section"><p class="label">Development tracker</p><h2>Recent public activity</h2><p>GitHub’s public feed can be delayed. Open a project’s commit history for its current source changes.</p><p id="activity-status" role="status">Loading GitHub activity…</p><ol id="feed" class="feed"></ol><a href="https://github.com/spacefarergames">View Spacefarer on GitHub ↗</a></section>
+ <section class="wrap section about"><h2>About Retro Remasters</h2><p>The Bakery is Spacefarer Games’ preservation arm. It focuses on keeping classic games accessible through free restoration and port projects. Check each project’s instructions for supported platforms and any original game files you need.</p><a href="https://spacefarergames.com/bakery/">Read about the preservation project ↗</a></section>
+</main>
+<footer class="wrap mast"><span>Spacefarer Retro Remasters</span><a href="https://spacefarergames.com/">Spacefarer Games ↗</a></footer>
+</body>
+</html>
